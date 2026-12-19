@@ -1,16 +1,4 @@
-const body = document.body;
-const profilePic = document.getElementById("profile-pic");
-const aboutPic = document.getElementById("about-pic");
 const cards = document.querySelectorAll(".card");
-const card1 = document.getElementById("card1");
-const card2 = document.getElementById("card2");
-const card3 = document.getElementById("card3");
-const card4 = document.getElementById("card4");
-const card5 = document.getElementById("card5");
-const card6 = document.getElementById("card6");
-const card7 = document.getElementById("card7");
-const card8 = document.getElementById("card8");
-const card9 = document.getElementById("card9");
 const songs = [
   "assets/track1.mp3",
   "assets/track2.mp3",
@@ -28,56 +16,18 @@ function toggleWallpaper() {
   document.body.classList.toggle("wallpaper");
 }
 
-function toggleProfileImage() {
-  const newSrc = getComputedStyle(document.body)
-    .getPropertyValue("--profile-image")
-    .replace(/["']/g, "")
-    .trim();
-  profilePic.src = newSrc;
-}
-
-function toggleAboutImage() {
-  const newSrc = getComputedStyle(document.body)
-    .getPropertyValue("--about-image")
-    .replace(/["']/g, "")
-    .trim();
-  aboutPic.src = newSrc;
-}
-
 function toggleFrameEffect() {
   cards.forEach((card) => {
     card.classList.toggle("outer-frame");
   });
-  card1.classList.toggle("card-frame-1");
-  card2.classList.toggle("card-frame-2");
-  card3.classList.toggle("card-frame-3");
-  card4.classList.toggle("card-frame-4");
-  card5.classList.toggle("card-frame-5");
-  card6.classList.toggle("card-frame-6");
-  card7.classList.toggle("card-frame-7");
-  card8.classList.toggle("card-frame-8");
-  card9.classList.toggle("card-frame-9");
+  // card1 gets card-frame-1, card2 gets card-frame-2, and so on
+  for (let i = 1; i <= 9; i++) {
+    document.getElementById("card" + i).classList.toggle("card-frame-" + i);
+  }
 }
 
 function flipAllTiles() {
-  document.getElementById("tile1").classList.toggle("flipped");
-  document.getElementById("tile2").classList.toggle("flipped");
-  document.getElementById("tile3").classList.toggle("flipped");
-  document.getElementById("tile4").classList.toggle("flipped");
-  document.getElementById("tile5").classList.toggle("flipped");
-  document.getElementById("tile6").classList.toggle("flipped");
-  document.getElementById("tile7").classList.toggle("flipped");
-  document.getElementById("tile8").classList.toggle("flipped");
-  document.getElementById("tile9").classList.toggle("flipped");
-}
-
-function toggleMusic() {
-  const music = document.getElementById("background-music");
-  if (music.paused) {
-    music.play();
-  } else {
-    music.pause();
-  }
+  document.querySelectorAll(".flip-container").forEach(flipCard);
 }
 
 function changeSong() {
@@ -150,3 +100,13 @@ function toggleAnimal() {
 function flipCard(tile) {
   tile.classList.toggle("flipped");
 }
+
+// Let keyboard users flip a tile with Enter or Space
+document.querySelectorAll(".flip-container").forEach((tile) => {
+  tile.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      flipCard(tile);
+    }
+  });
+});
