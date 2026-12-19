@@ -224,6 +224,36 @@ h2 {
   padding-left: 16px;
   padding-right: 16px;
 }
+.early-work {
+  margin: 20px 16px 8px;
+}
+.early-work > summary {
+  display: inline-block;
+  cursor: pointer;
+  list-style: none;
+  padding: 8px 18px;
+  margin-bottom: 8px;
+}
+.early-work > summary::-webkit-details-marker {
+  display: none;
+}
+.early-work > summary::after {
+  content: " \25BE";
+}
+.early-work[open] > summary::after {
+  content: " \25B4";
+}
+.early-note {
+  margin: 4px 0 14px;
+  opacity: 0.8;
+}
+.early-row {
+  flex-wrap: wrap;
+  padding: 0;
+}
+.early-row > .w3-quarter {
+  width: calc(25% - 12px);
+}
 .project-mini-card {
   max-width: 300px;
   width: 100%;
