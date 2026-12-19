@@ -220,6 +220,7 @@ h2 {
 }
 .project-row {
   display: flex;
+  justify-content: center; /* a short last row sits in the middle */
   gap: 16px;
   padding-left: 16px;
   padding-right: 16px;
