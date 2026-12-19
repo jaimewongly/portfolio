@@ -51,6 +51,11 @@ function changeSong() {
 }
 
 const input = document.getElementById("command");
+// Focus the terminal on bigger screens only: on phones it would pop the
+// keyboard and jump the page past About Me.
+if (window.matchMedia("(min-width: 601px)").matches) {
+  input.focus({ preventScroll: true });
+}
 const output = document.getElementById("output");
 
 input.addEventListener("keydown", function (e) {

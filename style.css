@@ -25,9 +25,7 @@ h2 {
 }
 
 /* Text styles */
-.old-job-text {
-  color: #525252;
-}
+
 
 /* About section styles */
 .profile-image-tall {
@@ -458,6 +456,10 @@ h2 {
   content: var(--github-icon);
   margin-right: 0.5rem;
 }
+.email::before {
+  content: "📧";
+  margin-right: 0.5rem;
+}
 .linkedin::before {
   content: var(--linkedin-icon);
   margin-right: 0.5rem;
@@ -651,9 +653,7 @@ body.theme-scrapbook {
 .theme-scrapbook .project-mini-card {
   border-radius: 10px;
 }
-.theme-scrapbook .old-job-text {
-  color: #7d6a5d;
-}
+
 
 /* Pastel arcade: sky-blue to pink, bubbly rounded cards */
 body.theme-arcade {
@@ -703,9 +703,7 @@ body.theme-arcade {
   border-radius: 12px;
   overflow: hidden;
 }
-.theme-arcade .old-job-text {
-  color: #5e6b85;
-}
+
 
 /* Gallery wall: deep green wall behind the gold frames */
 body.theme-gallery {
@@ -733,9 +731,7 @@ body.theme-gallery {
   background-color: #f1ead9;
   border: 1px solid #cbb98f;
 }
-.theme-gallery .old-job-text {
-  color: #6b665c;
-}
+
 
 
 /* Elmo chaos (elmo-chaos.js) */
@@ -788,4 +784,14 @@ body.theme-gallery {
 .peek-trigger:focus-visible {
   opacity: 1;
   transform: scale(1.25) rotate(-8deg);
+}
+
+/* Phones: About Me comes first, then the photo, then the music and terminal */
+@media (max-width: 600px) {
+  #about {
+    display: flex;
+    flex-direction: column;
+  }
+  #about > .w3-third:nth-of-type(2) { order: -2; }
+  #about > .w3-third:nth-of-type(3) { order: -1; }
 }
