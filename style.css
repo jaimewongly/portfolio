@@ -242,56 +242,73 @@ h2 {
   flex: 1 1 auto;
   background-color: white;
 }
-.card-frame-1 {
-  /* drawn as a border so the frame grows with the buttons when they wrap */
-  padding: 0;
-  border-style: solid !important;
-  border-width: 22px !important;
-  border-image: url("images/frame6.png") 99 116 117 96 stretch !important;
-}
-.card-frame-2 {
-  padding: 11% 11% 11% 11%; /* top, right, bottom, left */
-  background-image: url("images/frame2.png");
-}
 .card-frame-3 {
   padding: 23% 21% 25% 22%; /* top, right, bottom, left */
   background-image: url("images/frame3.png");
-}
-.card-frame-4 {
-  padding: 5% 6% 5% 6%; /* top, right, bottom, left */
-  background-image: url("images/frame4.png");
-}
-.card-frame-5 {
-  padding: 6% 5% 7% 5%; /* top, right, bottom, left */
-  background-image: url("images/frame5.jpg");
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  max-width: 100%;
-  max-height: 100%;
-}
-.card-frame-6 {
-  padding: 2% 3% 2% 3%; /* top, right, bottom, left */
-  background-image: url("images/frame6.png");
-  background-size: 100% 100%;
-}
-.card-frame-7 {
-  /* drawn as a border at a fixed thickness, so the white area inside stays
-     roomy instead of shrinking as the frame stretches */
-  max-height: none;
-  padding: 0;
-  border-style: solid !important;
-  border-width: 56px !important;
-  border-image: url("images/frame7.png") 89 83 87 83 stretch !important;
 }
 .card-frame-8 {
   max-width: 100%;
   padding: 20% 19% 19% 19%; /* top, right, bottom, left */
   background-image: url("images/frame8.jpg");
 }
+
+/* Text-card frames are drawn as a border at a fixed thickness: the art's
+   corners keep their shape and the card's inside stops exactly at the edge of
+   the wood or gold, however wide or tall the card gets. The numbers after each
+   image are where its border ends, in pixels of that image. */
+.card-frame-1,
+.card-frame-2,
+.card-frame-4,
+.card-frame-5,
+.card-frame-6,
+.card-frame-7,
 .card-frame-9 {
+  padding: 0;
+  max-height: none;
   max-width: 100%;
-  padding: 9% 12% 9% 12%; /* top, right, bottom, left */
-  background-image: url("images/frame.png");
+  background-image: none;
+  background-clip: padding-box;
+  border-style: solid !important;
+}
+.card-frame-1 {
+  border-width: 22px !important;
+  border-image: url("images/frame6.png") 98 113 110 96 stretch !important;
+}
+.card-frame-2 {
+  border-width: 44px !important;
+  border-image: url("images/frame2.png") 134 134 133 138 stretch !important;
+}
+.card-frame-4 {
+  border-width: 22px !important;
+  border-image: url("images/frame4.png") 42 38 35 38 stretch !important;
+}
+.card-frame-5 {
+  border-width: 28px !important;
+  border-image: url("images/frame5.jpg") 27 27 24 26 stretch !important;
+}
+.card-frame-6 {
+  border-width: 28px !important;
+  border-image: url("images/frame6.png") 98 113 110 96 stretch !important;
+}
+.card-frame-7 {
+  border-width: 56px !important;
+  border-image: url("images/frame7.png") 89 83 87 83 stretch !important;
+}
+.card-frame-9 {
+  border-width: 40px !important;
+  border-image: url("images/frame.png") 77 80 76 80 stretch !important;
+}
+.card-frame-2 > .inner-frame,
+.card-frame-9 > .inner-frame {
+  padding: 12px 0;
+}
+.card-frame-4 > .inner-frame,
+.card-frame-5 > .inner-frame,
+.card-frame-6 > .inner-frame {
+  padding: 4px 12px;
+}
+.card-frame-1 > .inner-frame {
+  padding: 8px;
 }
 
 /* Photo frames: the frame art is stretched to the card's size, so the photo is
@@ -323,22 +340,38 @@ h2 {
 }
 
 /* Responsive styles */
-:root {
-  --about-icon: "⭐";
+/* Each theme's emojis (all ones Windows 10 can show) */
+.theme-scrapbook {
+  --about-icon: "📌";
   --occupation-icon: "🌱";
   --home-icon: "🏡";
-  --linkedin-icon: "📧";
-  --github-icon: "⚒️";
-  --education-icon: "🎓";
+  --linkedin-icon: "📮";
+  --github-icon: "🛠️";
+  --education-icon: "📚";
   --work-icon: "💻";
   --radio-icon: "📻";
   --magic-icon: "🔮";
   --hobby1-icon: "👟";
   --hobby2-icon: "🖊️";
-  --hobby3-icon: "🖼️";
-  --project-icon: "💾";
+  --hobby3-icon: "✂️";
+  --project-icon: "📎";
 }
-.alt-theme {
+.theme-arcade {
+  --about-icon: "👾";
+  --occupation-icon: "🍄";
+  --home-icon: "🏠";
+  --linkedin-icon: "💬";
+  --github-icon: "🕹️";
+  --education-icon: "🎓";
+  --work-icon: "🖥️";
+  --radio-icon: "🎧";
+  --magic-icon: "🌈";
+  --hobby1-icon: "🏃";
+  --hobby2-icon: "📝";
+  --hobby3-icon: "🎨";
+  --project-icon: "🎮";
+}
+.theme-gallery {
   --about-icon: "🙌";
   --occupation-icon: "🍀";
   --home-icon: "🏰";
@@ -346,7 +379,7 @@ h2 {
   --github-icon: "⚔️";
   --education-icon: "📜";
   --work-icon: "🧠";
-  --radio-icon: "🪕";
+  --radio-icon: "🎻";
   --magic-icon: "🎩";
   --hobby1-icon: "🌪️";
   --hobby2-icon: "✏️";
@@ -493,8 +526,10 @@ h2 {
   .project-card {
     max-height: none;
   }
-  .card-frame-7 {
-    border-width: 32px !important;
+  .card-frame-7,
+  .card-frame-2,
+  .card-frame-9 {
+    border-width: 30px !important;
   }
 }
 
@@ -513,3 +548,136 @@ h2 {
     width: 100%;
   }
 }
+
+/* ---------- Themes (Switch Theme cycles scrapbook -> arcade -> gallery) ---------- */
+
+/* Scrapbook: warm paper, serif headings */
+body.theme-scrapbook {
+  background: #f4ecdf url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E") !important;
+  color: #3b302a !important;
+}
+.theme-scrapbook,
+.theme-scrapbook h5,
+.theme-scrapbook h6 {
+  font-family: "DM Sans", sans-serif;
+}
+.theme-scrapbook h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  color: #7a3b2e;
+}
+.theme-scrapbook .card,
+.theme-scrapbook #card5,
+.theme-scrapbook #card6,
+.theme-scrapbook .inner-frame {
+  background-color: #fffdf8 !important;
+  border-radius: 14px;
+}
+.theme-scrapbook .card,
+.theme-scrapbook #card5,
+.theme-scrapbook #card6 {
+  box-shadow: 0 2px 0 #e6d6bf, 0 10px 24px rgba(90, 60, 30, 0.1) !important;
+}
+.theme-scrapbook .link {
+  color: #b4532a;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.theme-scrapbook .big-button {
+  background-color: #fbe6d4;
+  border-color: #e8b996;
+  border-radius: 10px;
+  color: #5a2e1d;
+}
+.theme-scrapbook .big-button:hover {
+  background-color: #f7d6bb;
+}
+.theme-scrapbook .project-mini-card {
+  border-radius: 10px;
+}
+.theme-scrapbook .old-job-text {
+  color: #7d6a5d;
+}
+
+/* Pastel arcade: sky-blue to pink, bubbly rounded cards */
+body.theme-arcade {
+  background: linear-gradient(160deg, #d9efff 0%, #c9e3ff 45%, #ffe1ef 100%) fixed !important;
+  color: #23324d !important;
+}
+.theme-arcade,
+.theme-arcade h5,
+.theme-arcade h6 {
+  font-family: "Nunito", sans-serif;
+}
+.theme-arcade h2 {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  color: #2f6fd6;
+}
+.theme-arcade .card,
+.theme-arcade #card5,
+.theme-arcade #card6 {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border: 2px solid #fff;
+  border-radius: 22px;
+  box-shadow: 0 6px 0 rgba(47, 111, 214, 0.18), 0 14px 30px rgba(47, 111, 214, 0.12) !important;
+}
+.theme-arcade .inner-frame {
+  background-color: transparent;
+}
+.theme-arcade .link {
+  color: #d6337f;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px dotted currentColor;
+}
+.theme-arcade .big-button {
+  background-color: #fff;
+  border-color: #a9cdf5;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 #a9cdf5;
+}
+.theme-arcade .big-button:hover {
+  background-color: #eef6ff;
+}
+.theme-arcade .project-mini-card {
+  border-radius: 16px;
+}
+.theme-arcade .flip-container {
+  border-radius: 12px;
+  overflow: hidden;
+}
+.theme-arcade .old-job-text {
+  color: #5e6b85;
+}
+
+/* Gallery wall: deep green wall behind the gold frames */
+body.theme-gallery {
+  background: #23463d radial-gradient(ellipse at top, #2f5c50 0%, #1c3a32 70%) fixed !important;
+  color: #2b2a28 !important;
+}
+.theme-gallery,
+.theme-gallery h5,
+.theme-gallery h6 {
+  font-family: "Work Sans", sans-serif;
+}
+.theme-gallery h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  color: #1f3d35;
+}
+.theme-gallery .inner-frame {
+  background-color: #fbf8f1;
+}
+.theme-gallery .link {
+  color: #9a5b14;
+  text-underline-offset: 3px;
+}
+.theme-gallery .big-button {
+  background-color: #f1ead9;
+  border: 1px solid #cbb98f;
+}
+.theme-gallery .old-job-text {
+  color: #6b665c;
+}
+

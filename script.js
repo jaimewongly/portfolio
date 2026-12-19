@@ -6,10 +6,21 @@ const songs = [
   "assets/track4.mp3",
 ];
 
+// Switch Theme cycles through these; the gold frames (and the photo side of
+// the flip tiles) belong to the gallery theme
+const themes = ["scrapbook", "arcade", "gallery"];
+let themeIndex = 0;
+
 function toggleTheme() {
-  document.body.classList.toggle("alt-theme");
-  toggleFrameEffect();
-  flipAllTiles();
+  const wasGallery = themes[themeIndex] === "gallery";
+  document.body.classList.remove("theme-" + themes[themeIndex]);
+  themeIndex = (themeIndex + 1) % themes.length;
+  document.body.classList.add("theme-" + themes[themeIndex]);
+  const isGallery = themes[themeIndex] === "gallery";
+  if (wasGallery !== isGallery) {
+    toggleFrameEffect();
+    flipAllTiles();
+  }
 }
 
 function toggleWallpaper() {
