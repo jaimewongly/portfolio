@@ -275,9 +275,13 @@ h2 {
   background-size: 100% 100%;
 }
 .card-frame-7 {
-  max-height: 1260px;
-  padding: 14% 8% 14% 8%; /* top, right, bottom, left */
-  background-image: url("images/frame7.png");
+  /* drawn as a border at a fixed thickness, so the white area inside stays
+     roomy instead of shrinking as the frame stretches */
+  max-height: none;
+  padding: 0;
+  border-style: solid !important;
+  border-width: 56px !important;
+  border-image: url("images/frame7.png") 89 83 87 83 stretch !important;
 }
 .card-frame-8 {
   max-width: 100%;
@@ -305,7 +309,7 @@ h2 {
   height: auto;
 }
 .card-frame-3 > .inner-frame {
-  inset: 18% 21.4% 18.3% 20.8%; /* top, right, bottom, left */
+  inset: 17.2% 20.8% 18.2% 20.5%; /* top, right, bottom, left */
 }
 .card-frame-8 > .inner-frame {
   inset: 16.9% 17.7% 13.2% 19.1%; /* top, right, bottom, left */
@@ -343,10 +347,10 @@ h2 {
   --education-icon: "📜";
   --work-icon: "🧠";
   --radio-icon: "🪕";
-  --magic-icon: "🪄";
+  --magic-icon: "🎩";
   --hobby1-icon: "🌪️";
   --hobby2-icon: "✏️";
-  --hobby3-icon: "🪷";
+  --hobby3-icon: "🌸";
   --project-icon: "✨";
 }
 .about::before {
@@ -486,16 +490,11 @@ h2 {
   }
   /* These cards get much taller on a phone: drop their height caps and draw
      the frame as a border, so its corners keep their shape at any height */
-  .project-card,
-  .card-frame-7 {
+  .project-card {
     max-height: none;
   }
   .card-frame-7 {
-    background-image: none;
-    padding: 0;
-    border-style: solid !important;
     border-width: 32px !important;
-    border-image: url("images/frame7.png") 92 89 94 86 stretch !important;
   }
 }
 
