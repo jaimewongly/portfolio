@@ -64,6 +64,23 @@ h2 {
   height: auto;
   max-height: 340px;
 }
+#card1 .inner-frame {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#card1 .inner-frame > .w3-third {
+  flex: 1 1 0;
+  width: auto;
+}
+#card1 .big-button {
+  flex: 1;
+  padding: 4px 2px;
+}
+#card1 .music-player {
+  flex-basis: 100%;
+  padding: 0 8px;
+}
 .big-button {
   font-size: 1rem;
   background-color: #f5f5f5;
@@ -226,9 +243,11 @@ h2 {
   background-color: white;
 }
 .card-frame-1 {
-  padding: 3% 5% 3% 5%; /* top, right, bottom, left */
-  background-image: url("images/frame6.png");
-  max-height: 137px;
+  /* drawn as a border so the frame grows with the buttons when they wrap */
+  padding: 0;
+  border-style: solid !important;
+  border-width: 22px !important;
+  border-image: url("images/frame6.png") 99 116 117 96 stretch !important;
 }
 .card-frame-2 {
   padding: 11% 11% 11% 11%; /* top, right, bottom, left */
@@ -468,22 +487,30 @@ h2 {
   /* These cards get much taller on a phone: drop their height caps and draw
      the frame as a border, so its corners keep their shape at any height */
   .project-card,
-  .card-frame-1,
   .card-frame-7 {
     max-height: none;
   }
-  .card-frame-1,
   .card-frame-7 {
     background-image: none;
     padding: 0;
     border-style: solid !important;
-  }
-  .card-frame-1 {
-    border-width: 24px !important;
-    border-image: url("images/frame6.png") 99 116 117 96 stretch !important;
-  }
-  .card-frame-7 {
     border-width: 32px !important;
     border-image: url("images/frame7.png") 92 89 94 86 stretch !important;
+  }
+}
+
+/* Tablets and narrow windows: three columns get too thin, so About Me and the
+   collage photo sit side by side (same shape), and the buttons and terminal
+   go full width underneath */
+@media (min-width: 601px) and (max-width: 992px) {
+  #about {
+    flex-wrap: wrap;
+  }
+  #about > .w3-third {
+    width: 50%;
+  }
+  #about > .control-card {
+    order: 3;
+    width: 100%;
   }
 }
