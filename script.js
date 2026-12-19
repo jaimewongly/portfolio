@@ -65,7 +65,7 @@ function handleCommand(cmd) {
   let response = "";
   switch (cmd.toLowerCase()) {
     case "help":
-      response = "Available commands: help, whoami, games, joke, elmo overload";
+      response = "Available commands: help, whoami, games, joke, elmo overload, hint<br>(psst... there are secret ones too)";
       break;
     case "whoami":
       response =
@@ -73,6 +73,16 @@ function handleCommand(cmd) {
       break;
     case "games":
       response = listGames();
+      break;
+    case "sudo elmo":
+      response = "Elmo does not need your permission.";
+      break;
+    case "elmo rain":
+      response = "Forecast: 100% chance of Elmo.";
+      if (window.elmoRain) window.elmoRain();
+      break;
+    case "hint":
+      response = elmoHints[hintIndex++ % elmoHints.length];
       break;
     case "joke":
       response =
@@ -90,6 +100,14 @@ function handleCommand(cmd) {
 
 // Lists every playable project on the page (cards with a "Play it here!"
 // link outside the Early work section), so new games show up automatically.
+const elmoHints = [
+  "Hint 1/4: Elmo has admin rights around here. Try asking him nicely... with sudo.",
+  "Hint 2/4: Old-school gamers know a certain cheat code. Up, up, down, down... (No keyboard? Ask JaimeShell for some elmo rain.)",
+  "Hint 3/4: Developers, open your browser console. Elmo left you a note.",
+  "Hint 4/4: Elmo gets lonely. Leave the page alone for a minute and see who visits.",
+];
+let hintIndex = 0;
+
 function listGames() {
   const links = [...document.querySelectorAll("#card7 a")].filter(
     (a) => a.textContent.trim().startsWith("Play it here") && !a.closest(".early-work")

@@ -1,0 +1,82 @@
+---
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elmo ate this page</title>
+    <link rel="icon" href="/portfolio/favicon.ico" type="image/x-icon" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Young+Serif&display=swap"
+    />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f4ecdf;
+        font-family: "DM Sans", sans-serif;
+        color: #3b2a22;
+        text-align: center;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      .card {
+        background: #fffdf8;
+        border-radius: 14px;
+        padding: 28px 28px 32px;
+        max-width: 440px;
+        box-shadow: 0 6px 18px rgba(80, 50, 30, 0.15);
+      }
+      img {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 50%;
+        transform: rotate(-4deg);
+        animation: munch 0.6s ease-in-out infinite alternate;
+      }
+      @keyframes munch {
+        to {
+          transform: rotate(4deg) scale(1.03);
+        }
+      }
+      h1 {
+        font-family: "Young Serif", serif;
+        font-weight: 400;
+        color: #7a3b2e;
+        font-size: 34px;
+        margin: 18px 0 6px;
+      }
+      .crumbs {
+        font-size: 22px;
+        letter-spacing: 6px;
+      }
+      a {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 10px 20px;
+        background: #fbe6d4;
+        border: 2px solid #e8b996;
+        border-radius: 10px;
+        color: #5a2e1d;
+        font-weight: 700;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <img src="/portfolio/images/elmoabout9.png" alt="Elmo, looking very full" />
+      <h1>Elmo ate this page</h1>
+      <p>Sorry! It was delicious. All that's left is crumbs.</p>
+      <div class="crumbs" aria-hidden="true">🍪 · · 🍪 · ·</div>
+      <a href="/portfolio/">Take me home</a>
+    </div>
+  </body>
+</html>
