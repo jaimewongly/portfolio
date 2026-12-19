@@ -70,7 +70,9 @@
   peek.setAttribute("aria-hidden", "true");
   document.body.appendChild(peek);
   let idle;
+  let holdUntil = 0; // a hover-triggered peek isn't cancelled by that same mouse movement
   function wake() {
+    if (Date.now() < holdUntil) return;
     peek.classList.remove("peeking");
     clearTimeout(idle);
     idle = setTimeout(() => peek.classList.add("peeking"), 60000);
@@ -79,4 +81,20 @@
     window.addEventListener(ev, wake, { passive: true })
   );
   wake();
+
+  // The little eyes on the Future Stuff card: hover (or tap) and Elmo peeks
+  const eyes = document.querySelector(".peek-trigger");
+  if (eyes) {
+    const show = () => {
+      holdUntil = Date.now() + 2500;
+      peek.classList.add("peeking");
+      setTimeout(() => {
+        holdUntil = 0;
+        peek.classList.remove("peeking");
+      }, 2500);
+    };
+    eyes.addEventListener("mouseenter", show);
+    eyes.addEventListener("focus", show);
+    eyes.addEventListener("click", show);
+  }
 })();
