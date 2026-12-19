@@ -65,11 +65,14 @@ function handleCommand(cmd) {
   let response = "";
   switch (cmd.toLowerCase()) {
     case "help":
-      response = "Available commands: help, whoami, joke, elmo overload";
+      response = "Available commands: help, whoami, games, joke, elmo overload";
       break;
     case "whoami":
       response =
-        "Name: Jaime | Bug Catcher | Marathon Completer | Current Goal: Conquer Expo";
+        "Name: Jaime | Bug Catcher | Marathon Completer | Favourite movie: The Thing (1982)";
+      break;
+    case "games":
+      response = listGames();
       break;
     case "joke":
       response =
@@ -83,6 +86,19 @@ function handleCommand(cmd) {
       response = "Unknown command. Type 'help' for options.";
   }
   output.innerHTML += `<br>$ ${cmd}<br>${response}`;
+}
+
+// Lists every playable project on the page (cards with a "Play it here!"
+// link outside the Early work section), so new games show up automatically.
+function listGames() {
+  const links = [...document.querySelectorAll("#card7 a")].filter(
+    (a) => a.textContent.trim().startsWith("Play it here") && !a.closest(".early-work")
+  );
+  const lines = links.map((a) => {
+    const name = a.closest(".w3-quarter").querySelector("h5").textContent;
+    return `&nbsp;&nbsp;<a href="${a.href}" target="_blank" class="term-link">${name}</a>`;
+  });
+  return "My games (click one to play):<br>" + lines.join("<br>");
 }
 
 function triggerJumpscare() {

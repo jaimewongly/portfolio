@@ -204,6 +204,17 @@ h2 {
   height: 100%;
 }
 
+.about-blurb {
+  margin: 0 8px 12px;
+  font-size: 15px;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+.term-link {
+  color: #7fe0d6;
+  text-decoration: underline;
+}
+
 /* Project section styles */
 .game-kind {
   margin: -6px 0 4px;
