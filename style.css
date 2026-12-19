@@ -207,7 +207,7 @@ h2 {
 /* Project section styles */
 .project-card {
   max-width: 1168px;
-  max-height: 1260px;
+  max-height: none; /* grows as new project rows are added */
   width: 100%;
 }
 .project-row {
