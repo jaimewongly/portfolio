@@ -185,6 +185,12 @@ h2 {
   font-size: 16px;
   margin: 10px 0;
 }
+.achievements {
+  padding-left: 20px;
+}
+.achievements li {
+  margin-bottom: 6px;
+}
 .profile-card {
   max-height: 496px;
   padding: 16px;
