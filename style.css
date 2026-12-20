@@ -755,8 +755,8 @@ body.theme-gallery {
 .elmo-peek {
   position: fixed;
   right: 4vw;
-  bottom: -330px;
-  width: 240px;
+  bottom: -480px;
+  width: 340px;
   height: auto;
   z-index: 8000;
   pointer-events: none;
@@ -765,12 +765,12 @@ body.theme-gallery {
   transition: bottom 0.25s ease-in;
 }
 .elmo-peek.peeking {
-  bottom: -90px;
+  bottom: -125px;
   transition: bottom 2.5s ease-out;
 }
 @media (max-width: 600px) {
-  .elmo-peek { width: 160px; bottom: -220px; }
-  .elmo-peek.peeking { bottom: -60px; }
+  .elmo-peek { width: 230px; bottom: -320px; }
+  .elmo-peek.peeking { bottom: -85px; }
 }
 
 .peek-trigger {
