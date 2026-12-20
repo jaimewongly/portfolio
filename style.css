@@ -797,3 +797,12 @@ body.theme-gallery {
   #about > .w3-third:nth-of-type(2) { order: -2; }
   #about > .w3-third:nth-of-type(3) { order: -1; }
 }
+
+.arcade-link-row {
+  margin: -4px 0 18px;
+  text-align: center;
+}
+.arcade-link {
+  display: inline-block;
+  text-decoration: none;
+}
