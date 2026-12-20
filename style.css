@@ -770,7 +770,7 @@ body.theme-gallery {
 }
 @media (max-width: 600px) {
   .elmo-peek { width: 230px; bottom: -320px; }
-  .elmo-peek.peeking { bottom: -85px; }
+  .elmo-peek.peeking { bottom: calc(-40px + env(safe-area-inset-bottom, 0px)); }
 }
 
 .peek-trigger {
