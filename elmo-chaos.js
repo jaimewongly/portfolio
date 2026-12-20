@@ -64,7 +64,7 @@
 
   // ---- The peeking Elmo ----
   const peek = document.createElement("img");
-  peek.src = "images/elmoabout2.png";
+  peek.src = "images/elmo-peek.png";
   peek.alt = "";
   peek.className = "elmo-peek";
   peek.setAttribute("aria-hidden", "true");
