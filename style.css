@@ -201,8 +201,7 @@ h2 {
 .work-card {
   height: 100%;
 }
-/* The Arcade card sits under the photo; the right column shares the extra height:
-   Experience keeps its own height and Education grows to fill the rest. */
+/* The Arcade card sits under the photo. */
 .arcade-card {
   margin-top: 16px;
 }
@@ -217,12 +216,32 @@ h2 {
   padding: 6px 16px;
   text-decoration: none;
 }
-.w3-twothird > .work-card {
-  height: auto;
-  flex: 0 0 auto;
-}
-.w3-twothird > #card6 {
-  flex: 1 1 auto;
+/* Desktop: both columns end together. The facts, Arcade, Experience and Education
+   cards keep their own height, and the photo (#card8) takes a shorter crop to fit. */
+@media (min-width: 601px) {
+  .w3-third > #card4 {
+    height: auto;
+    flex: 0 0 auto;
+  }
+  .w3-third > #card8 {
+    flex: 1 1 0;
+    min-height: 180px;
+    max-height: none;
+    height: auto;
+  }
+  #card8 .inner-frame {
+    height: 100%;
+  }
+  #card8 .profile-image {
+    display: block;
+    object-position: 50% 35%;
+  }
+  .w3-twothird > #card6 {
+    flex: 0 0 auto;
+  }
+  .w3-twothird > .work-card {
+    flex: 1 1 auto;
+  }
 }
 
 .about-blurb {
