@@ -160,3 +160,36 @@ document.querySelectorAll(".flip-container").forEach((tile) => {
     }
   });
 });
+
+// Little music player, drawn to match the buttons (the audio element has no controls of its own)
+(function () {
+  const music = document.getElementById("background-music");
+  const play = document.getElementById("mp-play");
+  const seek = document.getElementById("mp-seek");
+  const time = document.getElementById("mp-time");
+  if (!music || !play || !seek || !time) return;
+  const fmt = (t) => (isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "0:00");
+  let dragging = false;
+  function show() {
+    const d = music.duration;
+    if (!dragging) seek.value = d ? Math.round((music.currentTime / d) * 1000) : 0;
+    seek.style.setProperty("--mp-fill", seek.value / 10 + "%");
+    time.textContent = fmt(music.currentTime) + " / " + fmt(d);
+    const on = !music.paused;
+    play.classList.toggle("playing", on);
+    play.setAttribute("aria-label", on ? "Pause music" : "Play music");
+  }
+  play.addEventListener("click", () => (music.paused ? music.play() : music.pause()));
+  seek.addEventListener("input", () => {
+    dragging = true;
+    seek.style.setProperty("--mp-fill", seek.value / 10 + "%");
+    if (music.duration) time.textContent = fmt((seek.value / 1000) * music.duration) + " / " + fmt(music.duration);
+  });
+  seek.addEventListener("change", () => {
+    if (music.duration) music.currentTime = (seek.value / 1000) * music.duration;
+    dragging = false;
+    show();
+  });
+  ["play", "pause", "timeupdate", "loadedmetadata", "durationchange", "emptied"].forEach((e) => music.addEventListener(e, show));
+  show();
+})();

@@ -20,13 +20,20 @@
         </button>
       </div>
       <audio
-        class="music-player"
         id="background-music"
         src="assets/track1.mp3"
         type="audio/mp3"
-        controls
+        preload="metadata"
         loop
       ></audio>
+      <div class="mini-player" id="mini-player">
+        <button class="mp-play" id="mp-play" type="button" aria-label="Play music">
+          <svg class="mp-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+          <svg class="mp-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+        </button>
+        <input class="mp-seek" id="mp-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Song position" />
+        <span class="mp-time" id="mp-time">0:00</span>
+      </div>
     </div>
   </div>
   <div

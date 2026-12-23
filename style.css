@@ -75,10 +75,77 @@ h2 {
   flex: 1;
   padding: 4px 2px;
 }
-#card1 .music-player {
+/* The little music player (matches the buttons; each theme sets its colours) */
+.mini-player {
+  --mp-bg: #f5f5f5;
+  --mp-line: #ccc;
+  --mp-ink: #333;
+  --mp-track: #e2e2e2;
+  --mp-fill-c: #888;
   flex-basis: 100%;
-  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 6px;
+  background: var(--mp-bg);
+  border: 2px solid var(--mp-line);
+  border-radius: 999px;
+  color: var(--mp-ink);
 }
+.mp-play {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--mp-line);
+  background: #fff;
+  color: var(--mp-ink);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+.mp-play:hover { transform: translateY(-1px); }
+.mp-play svg { width: 16px; height: 16px; fill: currentColor; }
+.mp-play .mp-icon-pause,
+.mp-play.playing .mp-icon-play { display: none; }
+.mp-play.playing .mp-icon-pause { display: block; }
+.mp-seek {
+  --mp-fill: 0%;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 8px;
+  margin: 0;
+  border-radius: 999px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(to right, var(--mp-fill-c) var(--mp-fill), var(--mp-track) var(--mp-fill));
+  cursor: pointer;
+}
+.mp-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--mp-fill-c);
+}
+.mp-seek::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--mp-fill-c);
+}
+.mp-time {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.theme-scrapbook .mini-player { --mp-bg: #fbe6d4; --mp-line: #e8b996; --mp-ink: #5a2e1d; --mp-track: #f3d2b8; --mp-fill-c: #b4532a; }
+.theme-arcade .mini-player { --mp-bg: #fff; --mp-line: #a9cdf5; --mp-ink: #3a5a86; --mp-track: #dcebfb; --mp-fill-c: #f08bb8; }
+.theme-gallery .mini-player { --mp-bg: #f1ead9; --mp-line: #cbb98f; --mp-ink: #4a3b22; --mp-track: #e3d7bb; --mp-fill-c: #8a6d3b; border-width: 1px; border-radius: 4px; }
+.theme-gallery .mp-play { border-width: 1px; }
 .big-button {
   font-size: 1rem;
   background-color: #f5f5f5;
@@ -208,8 +275,26 @@ h2 {
 .arcade-card .arcade-heading {
   margin: 0;
 }
+.arcade-card .arcade-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+.arcade-card .arcade-body > a {
+  flex: 0 0 42%;
+}
+.arcade-card .arcade-text > p {
+  margin: 0;
+}
+.arcade-card .arcade-text {
+  flex: 1 1 auto;
+}
 .arcade-card .project-mini-card {
   width: 100%;
+  aspect-ratio: 3 / 5;
+  object-position: top;
+  display: block;
 }
 .arcade-card .big-button {
   display: inline-block;
@@ -716,6 +801,18 @@ body.theme-scrapbook {
 }
 .theme-scrapbook .big-button:hover {
   background-color: #f7d6bb;
+}
+.theme-scrapbook .terminal,
+.theme-scrapbook #command {
+  background: #f8eddc;
+  color: #6b3a26;
+}
+.theme-scrapbook .terminal {
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px #ecd8bd;
+}
+.theme-scrapbook #command {
+  caret-color: #b4532a;
 }
 .theme-scrapbook .project-mini-card {
   border-radius: 10px;
