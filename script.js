@@ -193,3 +193,16 @@ document.querySelectorAll(".flip-container").forEach((tile) => {
   ["play", "pause", "timeupdate", "loadedmetadata", "durationchange", "emptied"].forEach((e) => music.addEventListener(e, show));
   show();
 })();
+
+// Project chips: show every group, or just one kind
+(function () {
+  const chips = document.querySelectorAll(".project-chip");
+  const groups = document.querySelectorAll(".project-group");
+  chips.forEach((chip) =>
+    chip.addEventListener("click", () => {
+      const show = chip.dataset.show;
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      groups.forEach((g) => (g.hidden = show !== "all" && g.dataset.group !== show));
+    })
+  );
+})();

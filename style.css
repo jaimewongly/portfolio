@@ -404,6 +404,83 @@ h2 {
   object-position: top;
 }
 
+/* Project kinds: chips filter the groups, and each group has a label */
+.project-chips {
+  --chip-bg: #fff;
+  --chip-line: #ccc;
+  --chip-ink: #333;
+  --chip-count: #eee;
+  --chip-on: #555;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 16px 6px;
+}
+.project-chip {
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--chip-line);
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  cursor: pointer;
+}
+.project-chip b {
+  display: inline-block;
+  margin-left: 6px;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--chip-count);
+  font-size: 12px;
+}
+.project-chip[aria-pressed="true"] {
+  border-color: var(--chip-on);
+}
+.project-chip[aria-pressed="true"] b {
+  background: var(--chip-on);
+  color: #fff;
+}
+.project-chip:hover {
+  transform: translateY(-1px);
+}
+.project-group[hidden] {
+  display: none;
+}
+.project-group-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 22px 16px 10px;
+  font-size: 21px;
+  text-align: left;
+}
+.project-group-label small {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.project-group-label::after {
+  content: "";
+  flex: 1;
+  border-bottom: 2px dashed currentColor;
+  opacity: 0.2;
+  transform: translateY(-5px);
+}
+.theme-scrapbook .project-chips { --chip-bg: #fffdf8; --chip-line: #e8b996; --chip-ink: #5a2e1d; --chip-count: #f3d2b8; --chip-on: #b4532a; }
+.theme-scrapbook .project-chip[aria-pressed="true"] { background: #fbe6d4; }
+.theme-scrapbook .project-group-label { font-family: "Young Serif", serif; font-weight: 400; color: #7a3b2e; }
+.theme-arcade .project-chips { --chip-bg: #fff; --chip-line: #a9cdf5; --chip-ink: #3a5a86; --chip-count: #dcebfb; --chip-on: #f08bb8; }
+.theme-arcade .project-chip[aria-pressed="true"] { background: #fff0f6; }
+.theme-gallery .project-chips { --chip-bg: #f8f3e7; --chip-line: #cbb98f; --chip-ink: #4a3b22; --chip-count: #e3d7bb; --chip-on: #8a6d3b; }
+.theme-gallery .project-chip { border-width: 1px; border-radius: 4px; }
+
 /* Other section styles */
 .link {
   color: blue;
