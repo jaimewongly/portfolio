@@ -433,6 +433,7 @@ h2 {
   --hobby3-icon: "✂️";
   --project-icon: "📎";
   --arcade-icon: "🕹️";
+  --hello-icon: "👋";
 }
 .theme-arcade {
   --about-icon: "👾";
@@ -449,6 +450,7 @@ h2 {
   --hobby3-icon: "🎨";
   --project-icon: "🎮";
   --arcade-icon: "🎟️";
+  --hello-icon: "🙋";
 }
 .theme-gallery {
   --about-icon: "🙌";
@@ -465,6 +467,7 @@ h2 {
   --hobby3-icon: "🌸";
   --project-icon: "✨";
   --arcade-icon: "🎪";
+  --hello-icon: "🌷";
 }
 .about::before {
   content: var(--about-icon);
@@ -517,6 +520,13 @@ h2 {
 .hobby3::before {
   content: var(--hobby3-icon);
   margin-right: 0.5rem;
+}
+.hello::before {
+  content: var(--hello-icon);
+  margin-right: 0.5rem;
+}
+.info-card .hello {
+  margin: 0;
 }
 .arcade-heading::before {
   content: var(--arcade-icon);
