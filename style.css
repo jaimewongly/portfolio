@@ -313,6 +313,11 @@ h2 {
   object-fit: cover;
   flex: 1 1 auto;
 }
+/* Main project grid: tall phone screenshots, mid-game */
+.project-row:not(.early-row) .project-mini-card {
+  aspect-ratio: 3 / 5;
+  object-position: top;
+}
 
 /* Other section styles */
 .link {
