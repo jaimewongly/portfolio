@@ -201,6 +201,29 @@ h2 {
 .work-card {
   height: 100%;
 }
+/* The Arcade card sits under the photo; the right column shares the extra height:
+   Experience keeps its own height and Education grows to fill the rest. */
+.arcade-card {
+  margin-top: 16px;
+}
+.arcade-card .arcade-heading {
+  margin: 0;
+}
+.arcade-card .project-mini-card {
+  width: 100%;
+}
+.arcade-card .big-button {
+  display: inline-block;
+  padding: 6px 16px;
+  text-decoration: none;
+}
+.w3-twothird > .work-card {
+  height: auto;
+  flex: 0 0 auto;
+}
+.w3-twothird > #card6 {
+  flex: 1 1 auto;
+}
 
 .about-blurb {
   margin: 0 8px 12px;
@@ -409,6 +432,7 @@ h2 {
   --hobby2-icon: "🖊️";
   --hobby3-icon: "✂️";
   --project-icon: "📎";
+  --arcade-icon: "🕹️";
 }
 .theme-arcade {
   --about-icon: "👾";
@@ -424,6 +448,7 @@ h2 {
   --hobby2-icon: "📝";
   --hobby3-icon: "🎨";
   --project-icon: "🎮";
+  --arcade-icon: "🎟️";
 }
 .theme-gallery {
   --about-icon: "🙌";
@@ -439,6 +464,7 @@ h2 {
   --hobby2-icon: "✏️";
   --hobby3-icon: "🌸";
   --project-icon: "✨";
+  --arcade-icon: "🎪";
 }
 .about::before {
   content: var(--about-icon);
@@ -490,6 +516,10 @@ h2 {
 }
 .hobby3::before {
   content: var(--hobby3-icon);
+  margin-right: 0.5rem;
+}
+.arcade-heading::before {
+  content: var(--arcade-icon);
   margin-right: 0.5rem;
 }
 .project::before {
@@ -570,6 +600,9 @@ h2 {
   .about-card,
   .profile-card {
     max-height: none;
+  }
+  .arcade-card {
+    margin-bottom: 16px;
   }
   .project-row {
     flex-wrap: wrap;
